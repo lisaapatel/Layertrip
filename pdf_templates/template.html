@@ -6,99 +6,127 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    {# —— PAGE 1: Cover —— #}
-    <section class="page cover">
+    {# -- Single compact hero page -- #}
+    <section class="page cover cover-compact">
       <div class="cover-top">
         <img
           class="cover-logo"
-          src="assets/logo-light.svg"
+          src="assets/akshar-wordmark.png"
           alt="Akshar Travels"
         />
       </div>
       <div class="cover-main">
-        <p class="cover-eyebrow">Your journey</p>
-        <h1 class="cover-title">
-          {{ trip.destination }}
-          <span class="cover-title-line2">Travel Guide</span>
-        </h1>
-        <p class="cover-subtitle">
-          Prepared for <strong>{{ trip.client_name }}</strong>
-        </p>
-        <p class="cover-trip-type">{{ trip.trip_type }}</p>
-        <hr class="cover-divider" />
-        <div class="cover-brand-row">
-          Akshar Travels
-          <span class="cover-brand-url">akshartours.us</span>
+        <div class="cover-main-inner">
+          <p class="cover-eyebrow">Your journey</p>
+          <h1 class="cover-title">
+            {{ trip.destination }}
+            <span class="cover-title-line2">Travel Guide</span>
+          </h1>
+          <p class="cover-subtitle">
+            Prepared for <strong>{{ trip.client_name }}</strong>
+          </p>
+          <p class="cover-intro">
+            We share your excitement for the trip ahead. Inside you’ll find
+            recommendations near your hotels and across the areas you’ll visit,
+            curated for you to explore on your own, at your own pace.
+          </p>
+          {% if trip.emphasize_vegetarian %}
+          <p class="cover-veg-note">
+            This guide highlights vegetarian-friendly dining and cafés where noted.
+          </p>
+          {% endif %}
+          <hr class="cover-divider" />
+          <div class="cover-brand-row">
+            Akshar Travels
+            <span class="cover-brand-url">akshartours.us</span>
+          </div>
         </div>
       </div>
     </section>
 
-    {# —— PAGE 2+: Days —— #}
-    {% for day in trip.days %}
-    <section class="page day-page">
-      <header class="day-topbar">
-        <img
-          class="day-logo"
-          src="assets/logo-dark.svg"
-          alt=""
-        />
-        <span class="day-topbar-url">akshartours.us</span>
-      </header>
-      <h2 class="day-header">
-        DAY {{ day.day_number }} · {{ day.location | upper }}
-      </h2>
-      <p class="day-hotel">{{ day.hotel_name }}</p>
-      <hr class="day-divider" />
+    {# -- Flowing itinerary: multiple days can share pages -- #}
+    <div class="itinerary-flow">
+      {% for day in trip.days %}
+      <section class="day-block">
+        <header class="day-topbar">
+          <img
+            class="day-logo"
+            src="assets/logo-dark.svg"
+            alt=""
+          />
+          <span class="day-topbar-url">akshartours.us</span>
+        </header>
+        <h2 class="day-header">
+          DAY {{ day.day_number }} · {{ day.location | upper }}
+        </h2>
+        <p class="day-hotel">{{ day.hotel_name }}</p>
+        <p class="day-explore">
+          Recommendations centered near:
+          {{ day.explore_near_label | default('your hotel') }}.
+        </p>
+        <hr class="day-divider" />
 
-      {% if day.error %}
-      <p class="day-error">{{ day.error }}</p>
-      {% endif %}
+        {% if day.error %}
+        <p class="day-error">{{ day.error }}</p>
+        {% endif %}
 
-      {% for group in day.grouped_recommendations %}
-      <div class="rec-group">
-        <h3 class="rec-group-title">{{ group.title }}</h3>
-        {% for p in group.places %}
-        <article class="rec-item">
-          <div class="rec-title-row">
-            <span class="rec-name">{{ p.place_name }}</span>
-            {% if p.source == "inventory" %}
-            <span class="badge-akshar-pick">★ Akshar Pick</span>
-            {% endif %}
+        {% for group in day.grouped_recommendations %}
+        <div class="rec-group">
+          <h3 class="rec-group-title">{{ group.title }}</h3>
+          <div class="rec-grid">
+            {% for p in group.places %}
+            <article class="rec-item">
+              <div class="rec-title-row">
+                <span class="rec-name">{{ p.place_name }}</span>
+                {% if p.source == "inventory" %}
+                <span class="badge-akshar-pick">★ Pick</span>
+                {% elif p.source == "google" %}
+                <span class="badge-google">Google</span>
+                {% endif %}
+                {% if p.pdf_vegetarian_friendly %}
+                <span class="badge-vegetarian">Vegetarian-friendly</span>
+                {% endif %}
+              </div>
+              {% if p.pdf_tags %}
+              <div class="rec-tags">
+                {% for t in p.pdf_tags %}
+                <span class="tag-pill">{{ t }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+              <p class="rec-address-line">
+                {{ p.address }}{% if p.city %} · {{ p.city }}{% endif %}
+              </p>
+              <p class="rec-meta-line">
+                {% if p.walk_time %}<span>{{ p.walk_time }}</span>{% endif %}
+                {% if p.distance_meters is not none %}
+                {% if p.walk_time %}<span class="meta-sep">·</span>{% endif %}
+                <span>{{ p.distance_meters }} m</span>
+                {% endif %}
+                {% if p.category %}
+                <span class="meta-sep">·</span>
+                <span class="rec-cat-raw">{{ p.category }}</span>
+                {% endif %}
+              </p>
+              {% if p.specialty and (p.pdf_show_specialty | default(true)) %}
+              <p class="rec-specialty">{{ p.specialty }}</p>
+              {% endif %}
+              {% if p.personal_note %}
+              <p class="rec-personal-note">{{ p.personal_note }}</p>
+              {% endif %}
+            </article>
+            {% endfor %}
           </div>
-          <p class="rec-address-line">
-            {{ p.address }}{% if p.walk_time %} · {{ p.walk_time }}{% endif %}
-          </p>
-          {% if p.specialty %}
-          <p class="rec-specialty">{{ p.specialty }}</p>
-          {% endif %}
-          {% if p.personal_note %}
-          <p class="rec-personal-note">{{ p.personal_note }}</p>
-          {% endif %}
-        </article>
+        </div>
         {% endfor %}
-      </div>
+      </section>
       {% endfor %}
-    </section>
-    {% endfor %}
 
-    {# —— Closing —— #}
-    <section class="page footer-page">
-      <div class="footer-band">
-        <img
-          class="cover-logo"
-          src="assets/logo-light.svg"
-          alt=""
-        />
-      </div>
-      <div class="footer-main">
-        <p class="footer-text">
-          All recommendations are curated by the Akshar Travels team
+      <footer class="footer-strip">
+        <p class="footer-strip-text">
+          Curated by Akshar Travels · akshartours.us
         </p>
-        <p class="footer-sub">
-          Thank you for traveling with us.
-        </p>
-        <p class="footer-url">akshartours.us</p>
-      </div>
-    </section>
+      </footer>
+    </div>
   </body>
 </html>

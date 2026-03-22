@@ -2,6 +2,7 @@ import config  # noqa: F401 — loads .env via python-dotenv
 
 import anthropic
 import re
+from datetime import date
 from typing import Optional
 from urllib.parse import quote
 
@@ -173,10 +174,18 @@ def api_generate(trip: TripInput):
         ) from e
 
 
-def _pdf_download_filename(client_name: str) -> str:
-    base = re.sub(r"[^\w\s-]", "", (client_name or "trip").strip())[:120]
-    base = re.sub(r"[-\s]+", "_", base).strip("_") or "trip"
-    return f"{base}_itinerary.pdf"
+def _pdf_filename_segment(raw: str, max_len: int) -> str:
+    base = re.sub(r"[^\w\s-]", "", (raw or "").strip())[:max_len]
+    base = re.sub(r"[-\s]+", "_", base).strip("_")
+    return base
+
+
+def _pdf_download_filename(client_name: str, destination: str) -> str:
+    c = _pdf_filename_segment(client_name, 120) or "Client"
+    d = _pdf_filename_segment(destination, 80) or "Destination"
+    today = date.today()
+    mon_day = f"{today.strftime('%b')}{today.day}"
+    return f"{c}_{d}_{mon_day}_itinerary.pdf"
 
 
 @app.post("/api/generate-pdf")
@@ -188,7 +197,7 @@ def api_generate_pdf(trip: TripEnriched):
             status_code=500,
             detail=f"PDF generation failed: {e}",
         ) from e
-    filename = _pdf_download_filename(trip.client_name)
+    filename = _pdf_download_filename(trip.client_name, trip.destination)
     # ASCII fallback + UTF-8 filename for non-ASCII client names
     cd = (
         f'attachment; filename="{filename}"; '

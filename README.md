@@ -32,15 +32,15 @@ The idea is simple. The more you add, the more useful it gets. Over time the inv
 
 ## How it works
 
-**Itinerary parsing** — paste raw text in any format. Claude (Anthropic API) extracts day number, city, hotel name, and address.
+**Itinerary parsing:** paste raw text in any format. Claude (Anthropic API) extracts day number, city, hotel name, and address.
 
-**Geocoding** — Google Geocoding API converts hotel names and addresses to coordinates.
+**Geocoding:** Google Geocoding API converts hotel names and addresses to coordinates.
 
-**Inventory lookup** — finds places within 2.5km of each hotel, filtered by trip type and audience tags.
+**Inventory lookup:** finds places within 2.5km of each hotel, filtered by trip type and audience tags.
 
-**Google Places fallback** — fills gaps when the inventory doesn't have enough coverage for a destination.
+**Google Places fallback:** fills gaps when the inventory doesn't have enough coverage for a destination.
 
-**PDF generation** — WeasyPrint renders a styled HTML template into a downloadable PDF, organized by day and grouped by category (cafe, eat, do, see).
+**PDF generation:** WeasyPrint renders a styled HTML template into a downloadable PDF, organized by day and grouped by category (cafe, eat, do, see).
 
 ## Tech stack
 
@@ -103,40 +103,26 @@ Add your `service_account.json` to the project root. Share your Google Sheet wit
 The inventory sheet should have a worksheet named **`place_inventory`** with these columns:
 
 ```
-id | place_name | address | city | country | latitude | longitude | category | specialty | source | personal_note | audience_couple | audience_family | audience_gen_z | audience_solo | audience_luxury | audience_budget | date_added | added_by
+id | place_name | address | city | country | latitude | longitude | category | specialty | source | personal_note | audience_couple | audience_family | audience_gen_z | audience_solo | audience_luxury | audience_budget | date_added | added_by | vegetarian_friendly
 ```
 
 ## Why I built this
 
-I'm a PM, not a developer. I built this with AI-assisted development, which meant I could go from idea to working product faster than I would have solo. But I had to understand every architectural decision, debug everything, and figure out why the Google Places API kept throwing 403s at 11pm.
+I'm a PM, not a developer. I built this using Cursor and AI tools, which meant I could go from idea to working product without writing most of the code myself. But I had to understand every architectural decision, debug everything, and figure out why the Google Places API kept throwing 403s at 11pm.
 
 The interesting part wasn't really the code. It was designing a system where personal curation and algorithmic fallback work together. Where your own knowledge takes priority but the gaps get filled automatically. That's the problem I actually wanted to solve.
 
-Full write-up on [Medium](#) including how I designed the inventory schema, the build order I used, and what I'd do differently.
-
-## Commits and `git push`
-
-Git records **your** name and email on each commit—whatever you configure locally. Your editor is not shown on GitHub unless you add it to the commit message yourself.
-
-From the repo root, set this **once per machine** (or use `--global` for all repos):
-
-```bash
-git config user.name "Your Name"
-git config user.email "you@example.com"
-```
-
-For a private email on GitHub, use your **noreply** address from [GitHub → Settings → Emails](https://github.com/settings/emails) (e.g. `12345678+username@users.noreply.github.com`).
-
-Before pushing, check the author Git will use:
-
-```bash
-git config user.name
-git config user.email
-```
+Full write-up on [Medium](#) including how I designed the inventory schema, the build order I used with Cursor, and what I'd do differently.
 
 ## What's next
 
 Phase 2 is the feature I'm most excited about: screenshot-to-inventory. You see a place on Instagram or TikTok, screenshot it, and the tool extracts the name, looks it up, and adds it to your inventory. That's what makes curation feel instant instead of manual.
+
+## PDF itinerary preview
+
+Sample export: multi-day layout with the navy header band, Akshar Travels wordmark, day and hotel lines, “Recommendations centered near…”, and café / eat sections with tags and addresses.
+
+![Preview of the itinerary PDF (example: Paris, Days 1–3)](docs/pdf-itinerary-preview.png)
 
 ## License
 

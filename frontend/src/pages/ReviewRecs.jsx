@@ -16,7 +16,7 @@ function buildToggleKey(dayIndex, recIndex) {
   return `${dayIndex}-${recIndex}`
 }
 
-export default function ReviewRecs({ trip, onBack }) {
+export default function ReviewRecs({ trip, onBack, onEditTrip }) {
   const [enabled, setEnabled] = useState({})
   const [pdfLoading, setPdfLoading] = useState(false)
   const [pdfError, setPdfError] = useState(null)
@@ -172,6 +172,10 @@ export default function ReviewRecs({ trip, onBack }) {
                 {day.hotel_name}
                 {day.hotel_address ? ` · ${day.hotel_address}` : ''}
               </p>
+              <p className="text-xs text-akshar-700 mt-1.5 font-semibold">
+                Recommendations centered near:{' '}
+                {day.explore_near_label ?? 'your hotel'}.
+              </p>
             </div>
             {day.error && (
               <p className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2 mb-4" role="alert">
@@ -241,7 +245,7 @@ export default function ReviewRecs({ trip, onBack }) {
         </p>
       )}
 
-      <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:items-center">
+      <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-center">
         <button
           type="button"
           onClick={handleGeneratePdf}
@@ -250,12 +254,21 @@ export default function ReviewRecs({ trip, onBack }) {
         >
           {pdfLoading ? 'Generating PDF…' : 'Generate PDF'}
         </button>
+        {onEditTrip && (
+          <button
+            type="button"
+            onClick={onEditTrip}
+            className="inline-flex justify-center items-center rounded-full border-2 border-akshar-700 bg-white px-5 py-2.5 text-sm font-semibold text-akshar-700 hover:bg-akshar-50 transition-colors"
+          >
+            Edit trip details
+          </button>
+        )}
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex justify-center items-center rounded-full border-2 border-transparent px-5 py-2 text-sm font-semibold text-akshar-700 hover:bg-akshar-50 transition-colors"
+          className="inline-flex justify-center items-center rounded-full border-2 border-transparent px-5 py-2 text-sm font-semibold text-slate-600 hover:text-akshar-800 hover:bg-slate-50 transition-colors"
         >
-          ← New trip
+          Start over
         </button>
       </div>
     </div>

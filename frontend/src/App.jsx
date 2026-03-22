@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import Inventory from './pages/Inventory.jsx'
 import NewTrip from './pages/NewTrip.jsx'
 import ReviewRecs from './pages/ReviewRecs.jsx'
@@ -15,6 +15,8 @@ const NAV = [
 export default function App() {
   const [page, setPage] = useState('new-trip')
   const [tripResult, setTripResult] = useState(null)
+  const [tripEditPrefill, setTripEditPrefill] = useState(null)
+  const [tripPrefillKey, setTripPrefillKey] = useState(0)
   const [headerLogoSrc, setHeaderLogoSrc] = useState(HEADER_LOGO_PNG)
   const logoBlend =
     headerLogoSrc === HEADER_LOGO_PNG
@@ -25,6 +27,21 @@ export default function App() {
     setTripResult(data)
     setPage('review')
   }
+
+  function handleEditTripFromReview() {
+    if (tripResult) {
+      setTripEditPrefill(tripResult)
+      setTripPrefillKey((k) => k + 1)
+    }
+    setPage('new-trip')
+  }
+
+  function handleNewTripStartOver() {
+    setTripEditPrefill(null)
+    setPage('new-trip')
+  }
+
+  const clearTripPrefill = useCallback(() => setTripEditPrefill(null), [])
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-slate-800">
@@ -54,7 +71,12 @@ export default function App() {
               <button
                 key={id}
                 type="button"
-                onClick={() => setPage(id)}
+                onClick={() => {
+                  if (id === 'new-trip') {
+                    setTripEditPrefill(null)
+                  }
+                  setPage(id)
+                }}
                 className={
                   page === id
                     ? 'rounded-lg bg-white text-akshar-800 px-4 py-2 text-sm font-semibold shadow-sm'
@@ -69,9 +91,20 @@ export default function App() {
       </header>
 
       <main className="flex-1">
-        {page === 'new-trip' && <NewTrip onComplete={handleTripComplete} />}
+        {page === 'new-trip' && (
+          <NewTrip
+            onComplete={handleTripComplete}
+            editPrefill={tripEditPrefill}
+            prefillKey={tripPrefillKey}
+            onPrefillConsumed={clearTripPrefill}
+          />
+        )}
         {page === 'review' && (
-          <ReviewRecs trip={tripResult} onBack={() => setPage('new-trip')} />
+          <ReviewRecs
+            trip={tripResult}
+            onBack={handleNewTripStartOver}
+            onEditTrip={handleEditTripFromReview}
+          />
         )}
         {page === 'inventory' && <Inventory />}
       </main>

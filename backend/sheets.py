@@ -27,6 +27,7 @@ PLACE_COLUMNS = (
     "audience_budget",
     "date_added",
     "added_by",
+    "vegetarian_friendly",
 )
 
 _WORKSHEET_TITLE = "place_inventory"

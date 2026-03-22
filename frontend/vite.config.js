@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    // Use 127.0.0.1 so Node doesn’t prefer IPv6 (::1) when nothing listens there — avoids proxy ETIMEDOUT.
+    // Use 127.0.0.1 so Node doesn’t prefer IPv6 (::1) when nothing listens there; avoids proxy ETIMEDOUT.
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',

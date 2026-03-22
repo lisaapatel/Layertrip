@@ -14,6 +14,7 @@ _TYPE_TO_CATEGORY = {
 }
 
 _SEARCH_TYPES: Tuple[str, ...] = ("restaurant", "cafe", "tourist_attraction")
+_SEARCH_TYPES_FOOD_ONLY: Tuple[str, ...] = ("restaurant", "cafe")
 _RADIUS_M = 2000
 _MAX_RESULTS = 10
 _MIN_RATING = 4.0
@@ -80,7 +81,12 @@ def _search_nearby(
     return data.get("places") or []
 
 
-def get_places_fallback(hotel_lat: float, hotel_lng: float, city: str) -> List[dict]:
+def get_places_fallback(
+    hotel_lat: float,
+    hotel_lng: float,
+    city: str,
+    food_only: bool = False,
+) -> List[dict]:
     key = config.GOOGLE_PLACES_API_KEY
     if not key or not str(key).strip():
         raise ValueError("GOOGLE_PLACES_API_KEY is missing or empty in .env.")
@@ -88,7 +94,8 @@ def get_places_fallback(hotel_lat: float, hotel_lng: float, city: str) -> List[d
     api_key = str(key).strip()
     by_id: Dict[str, Tuple[dict, str]] = {}
 
-    for google_type in _SEARCH_TYPES:
+    search_types = _SEARCH_TYPES_FOOD_ONLY if food_only else _SEARCH_TYPES
+    for google_type in search_types:
         places = _search_nearby(api_key, hotel_lat, hotel_lng, _RADIUS_M, google_type)
         for p in places:
             pid = p.get("id")
@@ -105,7 +112,7 @@ def get_places_fallback(hotel_lat: float, hotel_lng: float, city: str) -> List[d
                 by_id[pid] = (p, google_type)
             else:
                 _, old_type = by_id[pid]
-                if _SEARCH_TYPES.index(google_type) < _SEARCH_TYPES.index(old_type):
+                if search_types.index(google_type) < search_types.index(old_type):
                     by_id[pid] = (p, google_type)
 
     out: List[dict] = []
