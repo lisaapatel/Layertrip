@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none" role="img" aria-label="Akshar Travels">
+  <text
+    x="8"
+    y="34"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="28"
+    font-weight="700"
+    fill="#ffffff"
+  >
+    Akshar
+  </text>
+  <text
+    x="208"
+    y="50"
+    text-anchor="end"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="13"
+    font-weight="400"
+    fill="#ffffff"
+    letter-spacing="0.02em"
+  >
+    Travels
+  </text>
+</svg>

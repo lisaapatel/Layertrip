@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700&display=swap");
+
+:root {
+  --brand-blue: #003399;
+  --brand-blue-mid: #1a47b8;
+  --brand-blue-soft: #e8eef9;
+  --text: #142049;
+  --text-muted: #5a6785;
+  --text-note: #7a8699;
+  --divider: #d4dbe8;
+  --surface: #f7f9fd;
+  --surface-card: #ffffff;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10.5pt;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  page-break-after: always;
+}
+
+.page:last-child {
+  page-break-after: auto;
+}
+
+/* ——— Cover ——— */
+.cover {
+  min-height: 258mm;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: -14mm -16mm 0;
+  width: 210mm;
+  max-width: 210mm;
+}
+
+.cover-top {
+  background: linear-gradient(165deg, var(--brand-blue-mid) 0%, var(--brand-blue) 55%, #00257a 100%);
+  padding: 18mm 16mm 14mm;
+  text-align: center;
+}
+
+.cover-logo {
+  height: 13mm;
+  width: auto;
+  max-width: 52mm;
+  margin: 0 auto;
+  display: block;
+}
+
+.cover-main {
+  flex: 1;
+  background: var(--surface);
+  padding: 16mm 14mm 12mm;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cover-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin: 0 0 0.75rem;
+}
+
+.cover-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cover-title-line2 {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+  margin-top: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.cover-subtitle {
+  font-size: 1rem;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.cover-subtitle strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cover-trip-type {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--brand-blue);
+  background: var(--surface-card);
+  border: 1.5px solid var(--brand-blue);
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+.cover-divider {
+  width: 48px;
+  height: 2px;
+  margin: 2rem auto 1.25rem;
+  background: var(--brand-blue);
+  border: none;
+  border-radius: 1px;
+  opacity: 0.85;
+}
+
+.cover-brand-row {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.cover-brand-url {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  letter-spacing: 0.02em;
+}
+
+/* ——— Day pages ——— */
+.day-page {
+  padding-top: 0;
+}
+
+.day-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 3mm;
+  margin: 0 0 5mm;
+  border-bottom: 2px solid var(--brand-blue);
+}
+
+.day-logo {
+  height: 7mm;
+  width: auto;
+  max-width: 32mm;
+  display: block;
+}
+
+.day-topbar-url {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+
+.day-header {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  color: var(--brand-blue);
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+
+.day-hotel {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.day-divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 0 0 1rem;
+}
+
+.day-error {
+  color: #b83232;
+  font-size: 0.82rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.65rem;
+  background: #fdf2f2;
+  border-radius: 6px;
+  border: 1px solid #f5cfcf;
+}
+
+.rec-group {
+  margin-bottom: 1.1rem;
+}
+
+.rec-group-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--brand-blue);
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--brand-blue-soft);
+}
+
+.rec-item {
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0 0.75rem;
+  border-bottom: 1px solid #eef1f7;
+}
+
+.rec-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rec-title-row {
+  margin-bottom: 0.15rem;
+}
+
+.rec-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.badge-akshar-pick {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.42rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: #fff;
+  background: var(--brand-blue);
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.rec-address-line {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0.1rem 0 0;
+}
+
+.rec-specialty {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0.22rem 0 0;
+  padding-left: 0.35rem;
+  border-left: 2px solid var(--brand-blue-soft);
+}
+
+.rec-personal-note {
+  font-size: 0.7rem;
+  color: var(--text-note);
+  margin: 0.28rem 0 0;
+  line-height: 1.4;
+}
+
+/* ——— Footer page ——— */
+.footer-page {
+  min-height: 240mm;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: -14mm -16mm 0;
+  width: 210mm;
+  max-width: 210mm;
+}
+
+.footer-band {
+  background: linear-gradient(165deg, var(--brand-blue-mid) 0%, var(--brand-blue) 100%);
+  padding: 10mm 14mm;
+  text-align: center;
+}
+
+.footer-band .cover-logo {
+  height: 9mm;
+  opacity: 0.95;
+}
+
+.footer-main {
+  flex: 1;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 14mm 16mm;
+}
+
+.footer-text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 0.65rem;
+  max-width: 32ch;
+  line-height: 1.35;
+}
+
+.footer-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+  max-width: 36ch;
+}
+
+.footer-url {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin: 0;
+  letter-spacing: 0.03em;
+}

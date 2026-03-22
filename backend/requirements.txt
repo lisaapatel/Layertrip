@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+gspread
+google-auth
+googlemaps
+anthropic
+weasyprint
+jinja2
+httpx

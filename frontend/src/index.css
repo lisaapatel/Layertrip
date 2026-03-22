@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --color-surface: #f4f6fc;
+  --color-surface-muted: #e8ecf6;
+  --color-akshar-50: #e8eef9;
+  --color-akshar-100: #c5d4f0;
+  --color-akshar-200: #9eb8e6;
+  --color-akshar-600: #1a47b8;
+  --color-akshar-700: #003399;
+  --color-akshar-800: #002a7a;
+  --color-akshar-900: #001f5c;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
